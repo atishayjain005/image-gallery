@@ -64,3 +64,15 @@ test('image slots remain stable while photos are unavailable', async ({ page }) 
     expect(await img.getAttribute('alt')).toBeTruthy();
   }
 });
+test('capture mobile and desktop gallery for visual review', async ({ page }, testInfo) => {
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    for (const img of await page.locator('img').all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate(el => el.complete && el.naturalWidth > 0)).toBe(true);
+    }
+    await page.locator('img').evaluateAll(images => Promise.all(images.map(img => img.decode())));
+    await page.screenshot({ path: testInfo.outputPath(`gallery-${width}.png`), fullPage: true });
+  }
+});
