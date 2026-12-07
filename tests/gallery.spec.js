@@ -14,3 +14,15 @@ for (const width of [320, 768, 1280]) {
     }
   });
 }
+test('keyboard skip link reaches meaningful gallery content', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Skip to gallery' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('main')).toBeFocused();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Image gallery');
+  await expect(page.getByRole('img', { name: /visitor walking/ })).toHaveCount(1);
+  await expect(page.getByRole('img', { name: /Six worn metal/ })).toHaveCount(1);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(await page.locator('.head').evaluate(el => getComputedStyle(el).transitionDuration)).toBe('0s');
+});

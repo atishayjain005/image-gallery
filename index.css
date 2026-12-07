@@ -155,3 +155,18 @@ font-size: 40px;
   .container, .container1 { flex-direction: column; padding: 1rem; }
   .container .content, .container1 .content1, .image, .image1 { width: 100%; }
 }
+
+nav { display: flex; flex-wrap: wrap; }
+.name span { color: #ff822e; }
+.name, .logo, nav { background: #120029; border-radius: 0.25rem; }
+.name { padding: 0.25rem; }
+.head h1 { font-size: 1.25rem; margin-bottom: 1rem; }
+.head .span { color: #a23c00; }
+.content p, .content1 p { font-size: 1.25rem; line-height: 1.6; margin-top: 1rem; }
+footer { color: #eee; line-height: 1.6; }
+footer a { color: #ffb987; display: inline-block; padding: 0.75rem; }
+a:focus-visible, main:focus-visible { outline: 3px solid #007c91; outline-offset: 4px; }
+nav a:focus-visible { outline-color: #fff; }
+.skip-link { position: absolute; top: 0.5rem; left: 0.5rem; padding: 1rem; background: white; color: #120029; transform: translateY(-200%); z-index: 2; }
+.skip-link:focus { transform: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
