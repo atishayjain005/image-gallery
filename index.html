@@ -3,8 +3,6 @@
 <head><meta name="viewport" content="width=device-width, initial-scale=1"><meta charset="utf-8"><title>Something — Image gallery</title>
 <meta name="description" content="A small static photography gallery and HTML/CSS practice project.">
         <link rel="stylesheet" type="text/css" href="index.css">
-        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-        <link href="https://fonts.googleapis.com/css?family=Amatic+SC|Cedarville+Cursive|Dancing+Script|Dosis|Fira+Sans+Condensed|Fredericka+the+Great|Handlee|Lilita+One|Luckiest+Guy|Mansalva|Muli|Neucha|Open+Sans|Parisienne|Passion+One|Shadows+Into+Light|Solway|Special+Elite&display=swap" rel="stylesheet">
     </head>
 <body>
   <a class="skip-link" href="#gallery">Skip to gallery</a>
@@ -12,9 +10,9 @@
     <div class="logo" aria-hidden="true">#</div>
     <div class="name">Some<span>thing</span></div>
     <nav aria-label="Main navigation">
-      <div class="menu-bar"><a href="index.html" aria-current="page"><i class="fa fa-home" aria-hidden="true"></i>Home</a></div>
-      <div class="menu-bar"><a href="aboutus.html"><i class="fa fa-user" aria-hidden="true"></i>About Us</a></div>
-      <div class="menu-bar"><a href="contactus.html"><i class="fa fa-phone" aria-hidden="true"></i>Contact Us</a></div>
+      <div class="menu-bar"><a href="index.html" aria-current="page">Home</a></div>
+      <div class="menu-bar"><a href="aboutus.html">About Us</a></div>
+      <div class="menu-bar"><a href="contactus.html">Contact Us</a></div>
     </nav>
   </header>
   <main id="gallery" tabindex="-1">
@@ -24,10 +22,10 @@
     </div>
     <section class="container" aria-labelledby="pyramid-title">
       <div class="content"><h2 id="pyramid-title">Stone and sky</h2><p>A pyramid rises above a visitor beneath a clear blue sky.</p></div>
-      <img class="image" src="5.jpg" width="4000" height="6016" alt="A visitor walking beside the massive stone blocks of a pyramid">
+      <img class="image" src="5.jpg" loading="lazy" decoding="async" width="4000" height="6016" alt="A visitor walking beside the massive stone blocks of a pyramid">
     </section>
     <section class="container1" aria-labelledby="tools-title">
-      <img class="image1" src="6.jpg" alt="Six worn metal ring spanners hanging from a workshop rail">
+      <img class="image1" src="6.jpg" width="8688" height="5792" loading="lazy" decoding="async" alt="Six worn metal ring spanners hanging from a workshop rail">
       <div class="content1"><h2 id="tools-title">Tools of the trade</h2><p>Worn metal spanners hang in a row, each with its own shape and marks.</p></div>
     </section>
   </main>

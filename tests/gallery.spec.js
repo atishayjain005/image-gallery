@@ -42,3 +42,25 @@ test('navigation resolves real pages and provides a route home', async ({ page, 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Image gallery');
   }
 });
+test('gallery renders without third-party resources or JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  const external = [];
+  page.on('request', req => { if (!req.url().startsWith('http://127.0.0.1:4179')) external.push(req.url()); });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Image gallery', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'About Us', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'About this gallery' })).toBeVisible();
+  expect(external).toEqual([]);
+  await context.close();
+});
+test('image slots remain stable while photos are unavailable', async ({ page }) => {
+  await page.route('**/*.jpg', route => route.abort());
+  await page.goto('/');
+  const images = page.locator('img');
+  for (const img of await images.all()) {
+    const box = await img.boundingBox();
+    expect(box.height).toBeGreaterThan(100);
+    expect(await img.getAttribute('alt')).toBeTruthy();
+  }
+});
