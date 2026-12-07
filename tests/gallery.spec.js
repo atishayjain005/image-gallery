@@ -26,3 +26,19 @@ test('keyboard skip link reaches meaningful gallery content', async ({ page }) =
   await page.emulateMedia({ reducedMotion: 'reduce' });
   expect(await page.locator('.head').evaluate(el => getComputedStyle(el).transitionDuration)).toBe('0s');
 });
+test('navigation resolves real pages and provides a route home', async ({ page, request }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto('/');
+  for (const [name, heading] of [['About Us', 'About this gallery'], ['Contact Us', 'Contact and feedback']]) {
+    await page.getByRole('link', { name, exact: true }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
+    await expect(page.locator('nav [aria-current="page"]')).toHaveText(name);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    for (const link of await page.locator('a[href]').all()) {
+      const href = await link.getAttribute('href');
+      if (!href.startsWith('http') && !href.startsWith('#')) expect((await request.get(href)).status()).toBe(200);
+    }
+    await page.getByRole('link', { name: 'Return to gallery' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Image gallery');
+  }
+});

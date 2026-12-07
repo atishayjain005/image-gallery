@@ -170,3 +170,9 @@ nav a:focus-visible { outline-color: #fff; }
 .skip-link { position: absolute; top: 0.5rem; left: 0.5rem; padding: 1rem; background: white; color: #120029; transform: translateY(-200%); z-index: 2; }
 .skip-link:focus { transform: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+.info-page { max-width: 65ch; margin: 2rem auto; padding: 1rem; line-height: 1.7; overflow-wrap: anywhere; }
+.info-page h1 { line-height: 1.3; }
+.info-page p { margin: 1.25rem 0; }
+.info-page a { color: #793000; text-underline-offset: 0.2em; }
+nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.3em; }
